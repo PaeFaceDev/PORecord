@@ -10,6 +10,8 @@ type TopBarProps = {
   onDateToChange: (value: string) => void;
   loading: boolean;
   onSync: () => void;
+  title?: string;
+  subtitle?: string;
 };
 
 export function TopBar({
@@ -20,6 +22,8 @@ export function TopBar({
   onDateToChange,
   loading,
   onSync,
+  title = "แดชบอร์ด Check PO",
+  subtitle = "ภาพรวมข้อมูลทั้งหมด",
 }: TopBarProps) {
   return (
     <header style={{ height: 60, background: "white", borderBottom: "1px solid #e8ecf2", display: "flex", alignItems: "center", padding: "0 24px", gap: 14, flexShrink: 0 }}>
@@ -27,8 +31,8 @@ export function TopBar({
         <Icon.menu />
       </button>
       <div style={{ flex: 1 }}>
-        <p style={{ margin: 0, fontSize: 15, fontWeight: 700, color: "#1e293b" }}>แดชบอร์ด Check PO</p>
-        <p style={{ margin: 0, fontSize: 11, color: "#94a3b8" }}>ภาพรวมข้อมูลทั้งหมด</p>
+        <p style={{ margin: 0, fontSize: 15, fontWeight: 700, color: "#1e293b" }}>{title}</p>
+        <p style={{ margin: 0, fontSize: 11, color: "#94a3b8" }}>{subtitle}</p>
       </div>
 
       <div className="flex justify-center items-center gap-5">

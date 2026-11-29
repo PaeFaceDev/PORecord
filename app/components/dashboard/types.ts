@@ -4,6 +4,7 @@ export interface PORow {
   po: string;
   item: string;
   index: string;
+  category?: string;
   material: string;
   createDate: string;
   poType: string;
