@@ -30,23 +30,23 @@ export async function GET(request: Request) {
     const encodedStart = encodeURIComponent(startDate);
     const encodedEnd = encodeURIComponent(endDate);
 
-    // For Test
-    const { default: response } = await import(
-      "../../data/data_test.json",
-      { with: { type: "json" } }
-    );
-    return NextResponse.json(response);
-    // ---
+    // // For Test
+    // const { default: response } = await import(
+    //   "../../data/data_test.json",
+    //   { with: { type: "json" } }
+    // );
+    // return NextResponse.json(response);
+    // // ---
     
-    // const url = `${process.env.API_URL}api/Purchase/DataCheckPO?startDate=${encodedStart}&endDate=${encodedEnd}`;
-    // console.log(url)
-    // const response = await fetch(url);
-    // if (!response.ok) {
-    //   throw new Error(`External API returned status ${response.status}`);
-    // }
+    const url = `${process.env.API_URL}api/Purchase/DataCheckPO?startDate=${encodedStart}&endDate=${encodedEnd}`;
+    console.log(url)
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`External API returned status ${response.status}`);
+    }
 
-    // const data = await response.json();
-    // return NextResponse.json(data);
+    const data = await response.json();
+    return NextResponse.json(data);
   } catch (error) {
     console.error("Error fetching from external API:", error);
     return NextResponse.json(

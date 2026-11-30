@@ -80,9 +80,9 @@ export function RecordTable({ records, columns, loading, page, filterEpoch, onPa
                     ))}
                     <td style={{ padding: "9px 14px", whiteSpace: "nowrap", textAlign: "right", background: bg }}>
                       {act("ดู", () => onView(r), "#3d5a73")}
-                      {act("แก้ไข", () => onEdit(r))}
-                      {act("คัดลอก", () => onDuplicate(r))}
-                      {act("ลบ", () => onDelete(r), "#e11d48")}
+                      {/* {act("แก้ไข", () => onEdit(r))} */}
+                      {/* {act("คัดลอก", () => onDuplicate(r))} */}
+                      {/* {act("ลบ", () => onDelete(r), "#e11d48")} */}
                     </td>
                   </tr>
                 );
