@@ -333,7 +333,7 @@ export default function RecordPage() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
         *,*::before,*::after{font-family:'Sarabun',sans-serif;box-sizing:border-box;}
-        html,body{height:100%;margin:0;padding:0;}
+        html,body{height:100%;margin:0;padding:0;overflow:hidden;}
         @keyframes spin{to{transform:rotate(360deg)}}
         ::-webkit-scrollbar{width:6px;height:6px}
         ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
@@ -390,6 +390,7 @@ export default function RecordPage() {
               minWidth: 0,
               overflow: "auto",
               overflowX: "hidden",
+              scrollbarGutter: "stable",
               padding: 22,
               display: "flex",
               flexDirection: "column",

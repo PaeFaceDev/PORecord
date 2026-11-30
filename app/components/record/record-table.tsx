@@ -51,13 +51,13 @@ export function RecordTable({ records, columns, loading, page, filterEpoch, onPa
   );
 
   return (
-    <div style={{ background: "white", borderRadius: 16, border: "1px solid #e8ecf2", boxShadow: "0 1px 4px rgba(0,0,0,.04)", position: "relative", display: "flex", flexDirection: "column", minHeight: 200 }}>
+    <div style={{ background: "white", borderRadius: 16, border: "1px solid #e8ecf2", boxShadow: "0 1px 4px rgba(0,0,0,.04)", position: "relative", display: "flex", flexDirection: "column", minHeight: 400 }}>
       <div style={{ padding: "14px 20px", borderBottom: "1px solid #f0f3f8" }}>
         <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: "#334155" }}>รายการ PO</p>
         <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#94a3b8" }}>แสดงเฉพาะคอลัมน์สำคัญ · คลิกแถวเพื่อดูรายละเอียดทั้งหมด</p>
       </div>
 
-      <div ref={scrollRef} style={{ overflow: "auto", maxHeight: "60vh" }}>
+      <div ref={scrollRef} style={{ overflow: "auto", maxHeight: "60vh", scrollbarGutter: "stable" }}>
         {rows.length === 0 ? (
           <div style={{ textAlign: "center", padding: 48, color: "#94a3b8", fontSize: 13 }}>ไม่พบข้อมูล</div>
         ) : (
