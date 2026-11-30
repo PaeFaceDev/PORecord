@@ -65,7 +65,7 @@ export function SearchBar(p: Props) {
   ];
 
   return (
-    <div style={{ background: "white", borderRadius: 16, border: "1px solid #e8ecf2", boxShadow: "0 1px 4px rgba(0,0,0,.04)", padding: "16px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
+    <div style={{ position: "relative", zIndex: showCols ? 10 : undefined, background: "white", borderRadius: 16, border: "1px solid #e8ecf2", boxShadow: "0 1px 4px rgba(0,0,0,.04)", padding: "16px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-end" }}>
         <div style={{ flex: "2 1 220px" }}>
           <label style={lbl}>ค้นหา</label>
@@ -109,7 +109,7 @@ export function SearchBar(p: Props) {
       </div>
 
       {showCols && (
-        <div style={{ border: "1px solid #e8ecf2", borderRadius: 12, padding: 12, background: "#fafbfd" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 6px)", zIndex: 20, maxHeight: 360, overflowY: "auto", border: "1px solid #e8ecf2", borderRadius: 12, padding: 12, background: "#fafbfd", boxShadow: "0 8px 24px rgba(0,0,0,.12)" }}>
           <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
             <button onClick={() => p.onSetHiddenCols(new Set())} style={{ fontSize: 12, border: "none", background: "transparent", color: "#3d5a73", cursor: "pointer" }}>แสดงทั้งหมด</button>
             <button onClick={() => p.onSetHiddenCols(new Set(PO_RECORD_COLUMNS.map(c => c.key)))} style={{ fontSize: 12, border: "none", background: "transparent", color: "#3d5a73", cursor: "pointer" }}>ซ่อนทั้งหมด</button>
