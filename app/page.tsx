@@ -193,11 +193,11 @@ export default function Dashboard() {
               onSelect={setSelected}
             />
             <div style={{ height: 4 }} />
-
+            {/* 
             <div>
               Data
-            </div>
-            
+            </div> */}
+
           </main>
         </div>
       </div>
